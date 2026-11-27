@@ -13,3 +13,6 @@ error_log
 
 # Configuración local de Claude Code
 .claude/settings.local.json
+
+# Sistema anterior (código con credenciales y PDFs históricos): solo local
+/public_html/

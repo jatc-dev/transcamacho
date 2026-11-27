@@ -29,6 +29,18 @@ return [
         'url' => $env('DATABASE_URL'),
         'charset' => 'utf8',
     ],
+    // Datos que aparecen en el FUEC oficial (tomados del sistema anterior)
+    'empresa' => [
+        'razon_social' => 'TRANS CAMACHO TOURS S.A.S.',
+        'nit' => '901.363.632-0',
+        'resolucion' => '20203040012045',
+        'direccion' => 'CRA 79F No 51A-12 S BQ1 IN3 AP203',
+        'ciudad' => 'BOGOTA D.C. - COLOMBIA',
+        'telefono' => '3125780760',
+        'correo' => 'transcamachotours@outlook.com',
+        'web' => 'www.transcamacho.com',
+        'prefijo_fuec' => '208204520',
+    ],
     'session' => [
         'lifetime' => 3600,
         'secure' => true,

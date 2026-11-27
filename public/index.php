@@ -12,6 +12,7 @@ use App\Controllers\UsuarioController;
 use App\Controllers\FuecController;
 use App\Controllers\FuecDownloadController;
 use App\Controllers\PanelController;
+use App\Controllers\PublicFuecController;
 
 // Iniciar sesión segura
 ini_set('session.cookie_httponly', '1');
@@ -22,6 +23,14 @@ if (getenv('APP_ENV') === 'production') {
 session_start();
 
 $config = require __DIR__ . '/../config/database.php';
+
+// Página de inicio pública (no necesita base de datos)
+$path = parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?: '/';
+if ($path === '/' || $path === '/inicio') {
+    header('Content-Type: text/html; charset=utf-8');
+    readfile(__DIR__ . '/home.html');
+    exit;
+}
 date_default_timezone_set($config['app']['timezone'] ?? 'America/Bogota');
 
 // Verificar conexión a la base de datos
@@ -48,8 +57,8 @@ if ($uri !== '/' && substr($uri, -1) === '/') {
 
 $routes = [
     'GET' => [
-        '/' => [PanelController::class, 'index'],
         '/panel' => [PanelController::class, 'index'],
+        '/consultar' => [PublicFuecController::class, 'consult'],
         '/login' => [AuthController::class, 'login'],
         '/logout' => [AuthController::class, 'logout'],
 
@@ -128,6 +137,9 @@ if (isset($routes[$method][$uri])) {
 } elseif (preg_match('#^/usuarios/(\d+)/eliminar$#', $uri, $m) && $method === 'POST') {
     $handler = [UsuarioController::class, 'delete'];
     $routeParams['id'] = (int) $m[1];
+} elseif (preg_match('#^/fuec/(\d+)/pdf$#', $uri, $m) && $method === 'GET') {
+    $handler = [PublicFuecController::class, 'pdf'];
+    $routeParams['numfuec'] = $m[1];
 } elseif (preg_match('#^/fuec/(\d+)$#', $uri, $m) && $method === 'GET') {
     $handler = [FuecDownloadController::class, 'view'];
     $routeParams['numfuec'] = $m[1];

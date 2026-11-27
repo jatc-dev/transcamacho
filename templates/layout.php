@@ -4,6 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?= htmlspecialchars($title ?? 'Transcamacho FUEC', ENT_QUOTES, 'UTF-8') ?></title>
+    <link rel="icon" type="image/png" sizes="32x32" href="/img/favicon/favicon-32x32.png">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/3.3.7/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css" rel="stylesheet">
     <style>
@@ -38,7 +39,7 @@
                 <span class="icon-bar"></span>
                 <span class="icon-bar"></span>
             </button>
-            <a class="navbar-brand" href="/"><i class="fa fa-truck"></i> Transcamacho FUEC</a>
+            <a class="navbar-brand" href="<?= !empty($_SESSION['id_usuario']) ? '/panel' : '/' ?>"><i class="fa fa-truck"></i> Transcamacho FUEC</a>
         </div>
         <div class="collapse navbar-collapse" id="navbar">
             <ul class="nav navbar-nav navbar-right">
@@ -51,8 +52,11 @@
                     <?php if (($_SESSION['tipo_usuario'] ?? '') === 'Administrador'): ?>
                         <li><a href="/usuarios"><i class="fa fa-users"></i> Usuarios</a></li>
                     <?php endif; ?>
+                    <li><a href="/" title="Sitio web"><i class="fa fa-globe"></i> Sitio</a></li>
                     <li><a href="/logout"><i class="fa fa-sign-out"></i> Cerrar sesión</a></li>
                 <?php else: ?>
+                    <li><a href="/"><i class="fa fa-home"></i> Inicio</a></li>
+                    <li><a href="/consultar"><i class="fa fa-search"></i> Consultar FUEC</a></li>
                     <li><a href="/login"><i class="fa fa-sign-in"></i> Iniciar sesión</a></li>
                 <?php endif; ?>
             </ul>

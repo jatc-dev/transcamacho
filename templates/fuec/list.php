@@ -51,7 +51,8 @@ if (empty($registros)) {
                                 <td>' . htmlspecialchars($r['nitcontratante'] ?? '', ENT_QUOTES, 'UTF-8') . '</td>
                                 <td>' . htmlspecialchars($r['fechainicial'] ?? '', ENT_QUOTES, 'UTF-8') . '</td>
                                 <td>
-                                    <a href="/fuec/' . (int) ($r['numfuec'] ?? 0) . '" class="btn btn-xs btn-info"><i class="fa fa-eye"></i> Ver / Imprimir</a>
+                                    <a href="/fuec/' . (int) ($r['numfuec'] ?? 0) . '" class="btn btn-xs btn-info"><i class="fa fa-eye"></i> Ver</a>
+                                    <a href="/fuec/' . (int) ($r['numfuec'] ?? 0) . '/pdf" target="_blank" class="btn btn-xs btn-danger"><i class="fa fa-file-pdf-o"></i> PDF</a>
                                 </td>
                             </tr>
 ';

@@ -75,12 +75,13 @@ $content = '
                     </div>
                     <div class="col-md-6">
                         <p><strong>Usuario Crea:</strong> ' . htmlspecialchars($fuec['usercrea'] ?? '', ENT_QUOTES, 'UTF-8') . '</p>
-                        <p><strong>Fecha:</strong> ' . htmlspecialchars($fuec['timestamp'] ?? '', ENT_QUOTES, 'UTF-8') . '</p>
+                        <p><strong>Fecha:</strong> ' . htmlspecialchars(\App\Services\FuecPdf::localTime($fuec['timestamp'] ?? null), ENT_QUOTES, 'UTF-8') . '</p>
                     </div>
                 </div>
 
                 <div class="text-right mt-3 no-print">
-                    <button type="button" class="btn btn-success" onclick="window.print()"><i class="fa fa-print"></i> Imprimir / Guardar PDF</button>
+                    <a href="/fuec/' . (int) ($fuec['numfuec'] ?? 0) . '/pdf" target="_blank" class="btn btn-danger"><i class="fa fa-file-pdf-o"></i> PDF oficial</a>
+                    <button type="button" class="btn btn-default" onclick="window.print()"><i class="fa fa-print"></i> Imprimir</button>
                     <a href="/fuec/buscar" class="btn btn-default">Buscar otro</a>
                     <a href="/panel" class="btn btn-primary">Volver al Panel</a>
                 </div>

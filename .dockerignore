@@ -13,3 +13,4 @@ error_log
 *.pdf
 *.sql
 !database/*.sql
+public_html/
