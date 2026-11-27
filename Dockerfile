@@ -1,11 +1,14 @@
 FROM php:8.2-apache
 
-# Instalar dependencias del sistema para pdo_pgsql
+# Dependencias del sistema: pdo_pgsql (Neon) y gd (requerido por FPDF para el PDF del FUEC)
 RUN apt-get update && apt-get install -y \
     libpq-dev \
     libzip-dev \
+    libpng-dev \
+    libjpeg62-turbo-dev \
     unzip \
-    && docker-php-ext-install pdo pdo_pgsql \
+    && docker-php-ext-configure gd --with-jpeg \
+    && docker-php-ext-install pdo pdo_pgsql gd \
     && rm -rf /var/lib/apt/lists/*
 
 # Habilitar mod_rewrite para el enrutador
