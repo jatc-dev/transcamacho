@@ -14,29 +14,44 @@ class Database
     {
         if (self::$instance === null) {
             $config = require __DIR__ . '/../config/database.php';
+            $db = $config['database'];
 
-            $dsn = '';
-            $database = '';
-            $username = $config['database']['username'] ?? '';
-            $password = $config['database']['password'] ?? '';
+            $host = $db['host'];
+            $port = $db['port'] ?: '5432';
+            $database = $db['database'];
+            $username = $db['username'];
+            $password = $db['password'];
+            $sslmode = $db['sslmode'] ?: 'require';
 
-            $databaseUrl = $config['database']['url'] ?? '';
-            if ($databaseUrl !== '') {
-                $dsn = str_replace('postgresql://', 'pgsql:', $databaseUrl);
-                $dsn = str_replace('postgres://', 'pgsql:', $dsn);
-                $parsed = parse_url($databaseUrl);
-                $username = $parsed['user'] ?? $username;
-                $password = $parsed['pass'] ?? $password;
-            } else {
-                $host = $config['database']['host'] ?? 'localhost';
-                $port = $config['database']['port'] ?? '5432';
-                $database = $config['database']['database'] ?? '';
-                $dsn = "pgsql:host={$host};port={$port};dbname={$database}";
+            // DATABASE_URL tiene prioridad: postgres://user:pass@host:port/db?sslmode=require
+            if ($db['url'] !== '') {
+                $parsed = parse_url($db['url']);
+                if ($parsed === false || empty($parsed['host'])) {
+                    throw new PDOException('DATABASE_URL no es una URL válida.');
+                }
+                $host = $parsed['host'];
+                $port = isset($parsed['port']) ? (string) $parsed['port'] : '5432';
+                $database = ltrim($parsed['path'] ?? '', '/');
+                $username = isset($parsed['user']) ? urldecode($parsed['user']) : '';
+                $password = isset($parsed['pass']) ? urldecode($parsed['pass']) : '';
+
+                parse_str($parsed['query'] ?? '', $query);
+                if (!empty($query['sslmode'])) {
+                    $sslmode = (string) $query['sslmode'];
+                }
             }
 
-            if ($dsn === '' || $database === '' || $username === '') {
-                throw new PDOException('Configuración de base de datos incompleta.');
+            if ($host === '' || $database === '' || $username === '') {
+                throw new PDOException('Configuración de base de datos incompleta (defina DATABASE_URL).');
             }
+
+            $dsn = sprintf(
+                'pgsql:host=%s;port=%s;dbname=%s;sslmode=%s',
+                $host,
+                $port,
+                $database,
+                $sslmode
+            );
 
             $options = [
                 PDO::ATTR_ERRMODE            => PDO::ERRMODE_EXCEPTION,
@@ -57,5 +72,9 @@ class Database
 
     private function __construct() {}
     private function __clone() {}
-    private function __wakeup() {}
+
+    public function __wakeup()
+    {
+        throw new \RuntimeException('No se puede deserializar Database.');
+    }
 }

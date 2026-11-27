@@ -46,6 +46,9 @@ class UsuarioController extends Controller
         $con_password = (string) ($this->input('con_password') ?? '');
         $email = trim((string) ($this->input('email') ?? ''));
         $tipo_usuario = trim((string) ($this->input('tipo_usuario') ?? 'Usuario'));
+        if (!in_array($tipo_usuario, ['Usuario', 'Administrador'], true)) {
+            $tipo_usuario = 'Usuario';
+        }
 
         $errors = [];
         if ($nombre === '' || $usuario === '' || $password === '' || $con_password === '' || $email === '' || $tipo_usuario === '') {
@@ -127,6 +130,9 @@ class UsuarioController extends Controller
         $nombre = trim((string) ($this->input('nombre') ?? ''));
         $email = trim((string) ($this->input('email') ?? ''));
         $tipo_usuario = trim((string) ($this->input('tipo_usuario') ?? 'Usuario'));
+        if (!in_array($tipo_usuario, ['Usuario', 'Administrador'], true)) {
+            $tipo_usuario = 'Usuario';
+        }
 
         $data = [
             'nombre' => $nombre,
@@ -152,21 +158,14 @@ class UsuarioController extends Controller
     public function delete(int $id): void
     {
         $this->requireAdmin();
+        $this->requireCsrf();
+
+        if ($id === (int) ($_SESSION['id_usuario'] ?? 0)) {
+            $this->redirect('/usuarios?error=autoeliminar');
+        }
 
         $usuarioModel = new Usuario();
         $usuarioModel->delete($id);
         $this->redirect('/usuarios?eliminado=1');
-    }
-
-    private function requireAdmin(): void
-    {
-        if (empty($_SESSION['id_usuario'])) {
-            $this->redirect('/login');
-        }
-        if ($_SESSION['tipo_usuario'] ?? '' !== 'Administrador') {
-            http_response_code(403);
-            echo $this->render('auth/error', ['message' => 'Acceso solo para administradores.']);
-            exit;
-        }
     }
 }

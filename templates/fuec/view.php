@@ -79,7 +79,8 @@ $content = '
                     </div>
                 </div>
 
-                <div class="text-right mt-3">
+                <div class="text-right mt-3 no-print">
+                    <button type="button" class="btn btn-success" onclick="window.print()"><i class="fa fa-print"></i> Imprimir / Guardar PDF</button>
                     <a href="/fuec/buscar" class="btn btn-default">Buscar otro</a>
                     <a href="/panel" class="btn btn-primary">Volver al Panel</a>
                 </div>
@@ -89,4 +90,4 @@ $content = '
 </div>
 ';
 
-include __DIR__ . '/layout.php';
+include dirname(__DIR__) . '/layout.php';

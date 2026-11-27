@@ -21,13 +21,18 @@
         .alert-danger { background: #ffebee; border-color: #ef9a9a; color: #b71c1c; }
         .alert-success { background: #e8f5e9; border-color: #a5d6a7; color: #1b5e20; }
         table.table-bordered th { background: #1a237e; color: #fff; }
+        @media print {
+            .navbar, footer, .no-print { display: none !important; }
+            body { background: #fff; }
+            .panel { box-shadow: none; }
+        }
     </style>
 </head>
 <body>
 <nav class="navbar navbar-default">
     <div class="container">
         <div class="navbar-header">
-            <button type="button" class="navbar-toggle collapsed">
+            <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#navbar">
                 <span class="sr-only">Toggle navigation</span>
                 <span class="icon-bar"></span>
                 <span class="icon-bar"></span>
@@ -40,7 +45,12 @@
                 <?php if (!empty($_SESSION['id_usuario'])): ?>
                     <li><a href="/panel"><i class="fa fa-home"></i> Panel</a></li>
                     <li><a href="/contratos"><i class="fa fa-file-text"></i> Contratos</a></li>
+                    <li><a href="/vehiculos"><i class="fa fa-car"></i> Vehículos</a></li>
+                    <li><a href="/conductores"><i class="fa fa-id-card"></i> Conductores</a></li>
                     <li><a href="/fuec"><i class="fa fa-file-pdf-o"></i> FUEC</a></li>
+                    <?php if (($_SESSION['tipo_usuario'] ?? '') === 'Administrador'): ?>
+                        <li><a href="/usuarios"><i class="fa fa-users"></i> Usuarios</a></li>
+                    <?php endif; ?>
                     <li><a href="/logout"><i class="fa fa-sign-out"></i> Cerrar sesión</a></li>
                 <?php else: ?>
                     <li><a href="/login"><i class="fa fa-sign-in"></i> Iniciar sesión</a></li>

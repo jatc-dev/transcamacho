@@ -11,6 +11,12 @@ class FuecDownloadController extends Controller
     public function search(): void
     {
         $this->requireAuth();
+
+        $numfuec = trim((string) ($_GET['numfuec'] ?? ''));
+        if ($numfuec !== '' && ctype_digit($numfuec)) {
+            $this->redirect('/fuec/' . (int) $numfuec);
+        }
+
         echo $this->render('fuec/search', [
             'csrf_token' => $this->csrfToken(),
         ]);
@@ -31,12 +37,5 @@ class FuecDownloadController extends Controller
         echo $this->render('fuec/view', [
             'fuec' => $fuec,
         ]);
-    }
-
-    private function requireAuth(): void
-    {
-        if (empty($_SESSION['id_usuario'])) {
-            $this->redirect('/login');
-        }
     }
 }

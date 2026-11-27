@@ -17,6 +17,7 @@ $content = '
                         <input type="text" class="form-control" name="contratante" value="' . htmlspecialchars($contratante ?? '', ENT_QUOTES, 'UTF-8') . '" placeholder="Buscar por contratante">
                     </div>
                     <button type="submit" class="btn btn-primary"><i class="fa fa-search"></i> Buscar</button>
+                    <a href="/fuec/buscar" class="btn btn-default"><i class="fa fa-hashtag"></i> Buscar por número</a>
                 </form>
 
                 <hr>
@@ -50,7 +51,7 @@ if (empty($registros)) {
                                 <td>' . htmlspecialchars($r['nitcontratante'] ?? '', ENT_QUOTES, 'UTF-8') . '</td>
                                 <td>' . htmlspecialchars($r['fechainicial'] ?? '', ENT_QUOTES, 'UTF-8') . '</td>
                                 <td>
-                                    <a href="#" class="btn btn-xs btn-info"><i class="fa fa-file-pdf-o"></i> Ver PDF</a>
+                                    <a href="/fuec/' . (int) ($r['numfuec'] ?? 0) . '" class="btn btn-xs btn-info"><i class="fa fa-eye"></i> Ver / Imprimir</a>
                                 </td>
                             </tr>
 ';
@@ -67,4 +68,4 @@ $content .= '
 </div>
 ';
 
-include __DIR__ . '/layout.php';
+include dirname(__DIR__) . '/layout.php';

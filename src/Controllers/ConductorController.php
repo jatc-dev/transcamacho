@@ -129,6 +129,7 @@ class ConductorController extends Controller
     public function delete(int $id): void
     {
         $this->requireAuth();
+        $this->requireCsrf();
 
         $conductorModel = new Conductor();
         $conductorModel->delete($id);
@@ -137,6 +138,9 @@ class ConductorController extends Controller
 
     public function search(): void
     {
+        if (empty($_SESSION['id_usuario'])) {
+            $this->json(['error' => 'No autenticado'], 401);
+        }
         header('Content-Type: application/json; charset=utf-8');
         $term = trim((string) ($_GET['term'] ?? ''));
         if ($term === '') {
@@ -148,12 +152,5 @@ class ConductorController extends Controller
         $resultados = $conductorModel->findByNombre($term, 10);
         echo json_encode($resultados);
         exit;
-    }
-
-    private function requireAuth(): void
-    {
-        if (empty($_SESSION['id_usuario'])) {
-            $this->redirect('/login');
-        }
     }
 }

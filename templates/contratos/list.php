@@ -43,7 +43,10 @@ if (empty($contratos)) {
                                 <td>' . htmlspecialchars($c['respcont'] ?? '', ENT_QUOTES, 'UTF-8') . '</td>
                                 <td>
                                     <a href="/contratos/' . htmlspecialchars($c['idcontrato'] ?? '', ENT_QUOTES, 'UTF-8') . '/editar" class="btn btn-xs btn-warning"><i class="fa fa-pencil"></i></a>
-                                    <a href="/contratos/' . htmlspecialchars($c['idcontrato'] ?? '', ENT_QUOTES, 'UTF-8') . '/eliminar" class="btn btn-xs btn-danger" onclick="return confirm(\'¿Está seguro de eliminar este contrato?\')"><i class="fa fa-trash-o"></i></a>
+                                    <form method="POST" action="/contratos/' . htmlspecialchars($c['idcontrato'] ?? '', ENT_QUOTES, 'UTF-8') . '/eliminar" style="display:inline" onsubmit="return confirm(\'¿Está seguro de eliminar este contrato?\')">
+                                        <input type="hidden" name="csrf_token" value="' . htmlspecialchars($csrf_token ?? '', ENT_QUOTES, 'UTF-8') . '">
+                                        <button type="submit" class="btn btn-xs btn-danger"><i class="fa fa-trash-o"></i></button>
+                                    </form>
                                 </td>
                             </tr>
 ';
@@ -63,4 +66,4 @@ $content .= '
 </div>
 ';
 
-include __DIR__ . '/layout.php';
+include dirname(__DIR__) . '/layout.php';

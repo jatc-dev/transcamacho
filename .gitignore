@@ -7,3 +7,6 @@ error_log
 .idea/
 .vscode/
 .DS_Store
+
+# El esquema sí se versiona
+!database/*.sql

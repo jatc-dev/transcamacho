@@ -50,4 +50,36 @@ class Controller
     {
         return isset($_SESSION['csrf_token']) && hash_equals($_SESSION['csrf_token'], $token);
     }
+
+    /** Corta la petición con 400 si el token CSRF enviado no es válido. */
+    protected function requireCsrf(string $errorView = 'auth/error'): void
+    {
+        if (!$this->validateCsrf((string) ($_POST['csrf_token'] ?? ''))) {
+            http_response_code(400);
+            echo $this->render($errorView, ['message' => 'Token CSRF inválido. Recargue la página e intente de nuevo.']);
+            exit;
+        }
+    }
+
+    protected function requireAuth(): void
+    {
+        if (empty($_SESSION['id_usuario'])) {
+            $this->redirect('/login');
+        }
+    }
+
+    protected function requireAdmin(): void
+    {
+        $this->requireAuth();
+        if (($_SESSION['tipo_usuario'] ?? '') !== 'Administrador') {
+            http_response_code(403);
+            echo $this->render('auth/error', ['message' => 'Acceso solo para administradores.']);
+            exit;
+        }
+    }
+
+    protected function isAdmin(): bool
+    {
+        return ($_SESSION['tipo_usuario'] ?? '') === 'Administrador';
+    }
 }

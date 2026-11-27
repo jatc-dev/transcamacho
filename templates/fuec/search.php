@@ -9,11 +9,9 @@ $content = '
             </div>
             <div class="panel-body">
                 <form method="GET" action="/fuec/buscar">
-                    <input type="hidden" name="csrf_token" value="' . htmlspecialchars($csrf_token ?? '', ENT_QUOTES, 'UTF-8') . '">
-
-                    <div class="form-group">
-                        <label>Número de FUEC (4 dígitos):</label>
-                        <input type="text" class="form-control" name="numfuec" maxlength="4" pattern="[0-9]{4}" placeholder="Ej: 1234" required>
+                                        <div class="form-group">
+                        <label>Número de FUEC:</label>
+                        <input type="text" class="form-control" name="numfuec" pattern="[0-9]+" placeholder="Ej: 1234" required>
                     </div>
 
                     <div class="form-group text-right">
@@ -27,4 +25,4 @@ $content = '
 </div>
 ';
 
-include __DIR__ . '/layout.php';
+include dirname(__DIR__) . '/layout.php';

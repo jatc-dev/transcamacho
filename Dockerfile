@@ -11,6 +11,10 @@ RUN apt-get update && apt-get install -y \
 # Habilitar mod_rewrite para el enrutador
 RUN a2enmod rewrite
 
+# Configuración PHP de producción: no mostrar errores al público, enviarlos al log
+RUN cp "$PHP_INI_DIR/php.ini-production" "$PHP_INI_DIR/php.ini" \
+    && { echo 'display_errors=Off'; echo 'log_errors=On'; echo 'expose_php=Off'; } > "$PHP_INI_DIR/conf.d/zz-app.ini"
+
 # Instalar Composer
 COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
 
@@ -18,10 +22,11 @@ WORKDIR /var/www/html
 
 # Copiar archivos de dependencias primero para caché de Docker
 COPY composer.json composer.lock* ./
-RUN composer install --no-dev --optimize-autoloader
+RUN composer install --no-dev --no-scripts --no-autoloader
 
-# Copiar el resto de la aplicación
+# Copiar el resto de la aplicación y generar el autoloader con las clases ya presentes
 COPY . .
+RUN composer dump-autoload --no-dev --optimize
 
 # Configurar Apache para usar public/ como DocumentRoot
 RUN sed -i 's|DocumentRoot /var/www/html|DocumentRoot /var/www/html/public|' /etc/apache2/sites-available/000-default.conf \

@@ -70,4 +70,4 @@ $content = '
 </div>
 ';
 
-include __DIR__ . '/layout.php';
+include dirname(__DIR__) . '/layout.php';

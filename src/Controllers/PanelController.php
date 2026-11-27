@@ -22,11 +22,4 @@ class PanelController extends Controller
             'csrf_token' => $this->csrfToken(),
         ]);
     }
-
-    private function requireAuth(): void
-    {
-        if (empty($_SESSION['id_usuario'])) {
-            $this->redirect('/login');
-        }
-    }
 }

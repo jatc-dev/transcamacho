@@ -135,16 +135,10 @@ class ContratoController extends Controller
     public function delete(int $id): void
     {
         $this->requireAuth();
+        $this->requireCsrf();
 
         $contratoModel = new Contrato();
         $contratoModel->delete($id);
         $this->redirect('/contratos?eliminado=1');
-    }
-
-    private function requireAuth(): void
-    {
-        if (empty($_SESSION['id_usuario'])) {
-            $this->redirect('/login');
-        }
     }
 }

@@ -12,3 +12,4 @@ vendor/
 error_log
 *.pdf
 *.sql
+!database/*.sql

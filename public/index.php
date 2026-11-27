@@ -16,7 +16,7 @@ use App\Controllers\PanelController;
 // Iniciar sesión segura
 ini_set('session.cookie_httponly', '1');
 ini_set('session.cookie_samesite', 'Lax');
-if ((getenv('APP_ENV') ?? $_ENV['APP_ENV'] ?? '') === 'production') {
+if (getenv('APP_ENV') === 'production') {
     ini_set('session.cookie_secure', '1');
 }
 session_start();
@@ -28,8 +28,12 @@ date_default_timezone_set($config['app']['timezone'] ?? 'America/Bogota');
 try {
     Database::connection();
 } catch (\PDOException $e) {
+    error_log('[DB] ' . $e->getMessage());
     http_response_code(500);
     echo 'Error de conexión a la base de datos.';
+    if (!empty($config['app']['debug'])) {
+        echo '<pre>' . htmlspecialchars($e->getMessage(), ENT_QUOTES, 'UTF-8') . '</pre>';
+    }
     exit;
 }
 
@@ -124,7 +128,7 @@ if (isset($routes[$method][$uri])) {
 } elseif (preg_match('#^/usuarios/(\d+)/eliminar$#', $uri, $m) && $method === 'POST') {
     $handler = [UsuarioController::class, 'delete'];
     $routeParams['id'] = (int) $m[1];
-} elseif (preg_match('#^/fuec/([0-9]{4})$#', $uri, $m) && $method === 'GET') {
+} elseif (preg_match('#^/fuec/(\d+)$#', $uri, $m) && $method === 'GET') {
     $handler = [FuecDownloadController::class, 'view'];
     $routeParams['numfuec'] = $m[1];
 }
