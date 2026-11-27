@@ -38,10 +38,6 @@ class Usuario extends Model
         return $stmt->fetchColumn() !== false;
     }
 
-    public function activar(int $id): bool
-    {
-        return $this->update($id, ['activacion' => 1]);
-    }
 
     public function actualizarUltimaSesion(int $id): void
     {

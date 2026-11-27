@@ -1,11 +1,10 @@
 .git/
 .gitignore
-.htaccess
-doc/
-u910043597_fuec.sql
+.claude/
 .env
 .env.local
 vendor/
+public_html/
 .idea/
 .vscode/
 .DS_Store
@@ -13,4 +12,3 @@ error_log
 *.pdf
 *.sql
 !database/*.sql
-public_html/

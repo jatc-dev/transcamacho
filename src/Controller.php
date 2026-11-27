@@ -77,9 +77,4 @@ class Controller
             exit;
         }
     }
-
-    protected function isAdmin(): bool
-    {
-        return ($_SESSION['tipo_usuario'] ?? '') === 'Administrador';
-    }
 }
