@@ -10,3 +10,6 @@ error_log
 
 # El esquema sí se versiona
 !database/*.sql
+
+# Configuración local de Claude Code
+.claude/settings.local.json
