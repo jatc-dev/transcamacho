@@ -5,6 +5,7 @@ namespace App\Controllers;
 
 use App\Controller;
 use App\Models\Conductor;
+use App\Validation\InputValidator;
 
 class ConductorController extends Controller
 {
@@ -121,6 +122,17 @@ class ConductorController extends Controller
             'licecond' => trim((string) ($this->input('licecond') ?? '')),
             'vigecond' => trim((string) ($this->input('vigecond') ?? '')),
         ];
+
+        $errors = [];
+        if (!InputValidator::text($data['nombcond'], 255)) { $errors[] = 'El nombre es obligatorio y debe tener máximo 255 caracteres.'; }
+        if (!InputValidator::digits($data['docucond'], 6, 15)) { $errors[] = 'El documento debe contener entre 6 y 15 dígitos.'; }
+        if (!InputValidator::digits($data['licecond'], 6, 15)) { $errors[] = 'La licencia debe contener entre 6 y 15 dígitos.'; }
+        if (!InputValidator::date($data['vigecond'])) { $errors[] = 'La fecha de vigencia no es válida.'; }
+        if ($errors !== []) {
+            http_response_code(422);
+            echo $this->render('conductores/edit', ['conductor' => array_merge($conductor, $data), 'csrf_token' => $this->csrfToken(), 'errors' => $errors]);
+            return;
+        }
 
         $conductorModel->update($id, $data);
         $this->redirect('/conductores?actualizado=1');

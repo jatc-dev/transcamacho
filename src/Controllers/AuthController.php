@@ -5,6 +5,7 @@ namespace App\Controllers;
 
 use App\Controller;
 use App\Models\Usuario;
+use App\Security\LoginThrottle;
 
 class AuthController extends Controller
 {
@@ -36,8 +37,23 @@ class AuthController extends Controller
             return;
         }
 
+        $throttle = $_SESSION['login_throttle'] ?? [];
+        if (LoginThrottle::isLocked($throttle, time())) {
+            echo $this->render('auth/login', ['csrf_token' => $this->csrfToken(), 'error' => 'Demasiados intentos. Intente de nuevo más tarde.', 'usuario' => $usuario]);
+            return;
+        }
+
         $usuarioModel = new Usuario();
         $user = $usuarioModel->findByUsuarioOrEmail($usuario);
+
+        $storedHash = $user['password'] ?? '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2uheWG/igi.';
+        $passwordMatches = password_verify($password, (string) $storedHash);
+        if ($user === null || (int) ($user['activacion'] ?? 0) !== 1 || !$passwordMatches) {
+            $_SESSION['login_throttle'] = LoginThrottle::recordFailure($throttle, time());
+            echo $this->render('auth/login', ['csrf_token' => $this->csrfToken(), 'error' => 'Usuario o contraseña no válidos.', 'usuario' => $usuario]);
+            return;
+        }
+        unset($_SESSION['login_throttle']);
 
         if ($user === null) {
             echo $this->render('auth/login', [

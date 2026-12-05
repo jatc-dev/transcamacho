@@ -14,7 +14,24 @@ use App\Controllers\FuecDownloadController;
 use App\Controllers\PanelController;
 use App\Controllers\PublicFuecController;
 
-// Iniciar sesión segura
+$config = require __DIR__ . '/../config/database.php';
+
+// Readiness probe checks the critical database dependency without starting a session.
+$path = parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?: '/';
+if ($path === '/health' && in_array($_SERVER['REQUEST_METHOD'] ?? 'GET', ['GET', 'HEAD'], true)) {
+    header('Content-Type: application/json; charset=utf-8');
+    try {
+        Database::connection()->query('SELECT 1');
+        echo json_encode(['status' => 'ok']);
+    } catch (\Throwable $e) {
+        error_log('[health] database check failed (' . get_class($e) . ')');
+        http_response_code(503);
+        echo json_encode(['status' => 'unavailable']);
+    }
+    exit;
+}
+
+// Start a session only for application routes.
 ini_set('session.cookie_httponly', '1');
 ini_set('session.cookie_samesite', 'Lax');
 if (getenv('APP_ENV') === 'production') {
@@ -22,10 +39,7 @@ if (getenv('APP_ENV') === 'production') {
 }
 session_start();
 
-$config = require __DIR__ . '/../config/database.php';
-
 // Página de inicio pública (no necesita base de datos)
-$path = parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?: '/';
 if ($path === '/' || $path === '/inicio') {
     header('Content-Type: text/html; charset=utf-8');
     readfile(__DIR__ . '/home.html');

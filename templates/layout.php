@@ -12,6 +12,7 @@
     <link href="/css/portal.css" rel="stylesheet">
 </head>
 <body class="portal-body">
+<a class="portal-skip-link" href="#main-content">Saltar al contenido</a>
 <?php
 $requestPath = parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?: '/';
 $isActive = static function (array $paths) use ($requestPath): string {
@@ -58,7 +59,7 @@ $isActive = static function (array $paths) use ($requestPath): string {
     </div>
 </header>
 
-<main class="portal-main">
+<main class="portal-main" id="main-content" tabindex="-1">
     <div class="container portal-container">
         <?php if (!empty($flash)): ?>
             <div class="alert alert-<?= htmlspecialchars($flash['type'] ?? 'info', ENT_QUOTES, 'UTF-8') ?>" role="status">
