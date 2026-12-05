@@ -1,350 +1,143 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="es">
 <head>
   <meta charset="utf-8">
-  <title>Transcamacho S.A.S.</title>
-  <meta content="width=device-width, initial-scale=1.0" name="viewport">
-  <meta content="" name="keywords">
-  <meta content="" name="description">
-
-  <!-- Favicons -->
-  <link rel="apple-touch-icon" sizes="180x180" href="img/favicon/apple-touch-icon.png">
-  <link rel="icon" type="image/png" sizes="32x32" href="img/favicon/favicon-32x32.png">
-  <link rel="icon" type="image/png" sizes="16x16" href="img/favicon/favicon-16x16.png">
-  <link rel="manifest" href="img/favicon/site.webmanifest">
-  <link rel="mask-icon" href="img/favicon/safari-pinned-tab.svg" color="#5bbad5">
-  <meta name="msapplication-TileColor" content="#da532c">
-  <meta name="theme-color" content="#ffffff">
-
-
-  <!-- Google Fonts -->
-  <link href="https://fonts.googleapis.com/css?family=Open+Sans:300,300i,400,400i,700,700i|Montserrat:300,400,500,700" rel="stylesheet">
-
-  <!-- Bootstrap CSS File -->
-  <link href="lib/bootstrap/css/bootstrap.min.css" rel="stylesheet">
-
-  <!-- Libraries CSS Files -->
- <link href="lib/font-awesome/css/font-awesome.min.css" rel="stylesheet">
-
-  <link href="lib/animate/animate.min.css" rel="stylesheet">
-  
-  <link href="lib/owlcarousel/assets/owl.carousel.min.css" rel="stylesheet">
-  <link href="lib/lightbox/css/lightbox.min.css" rel="stylesheet">
-  
-
-  <!-- Main Stylesheet File -->
-  <link href="css/style.css" rel="stylesheet">
-  <link rel="stylesheet" href="css/estilospropios.css">
- 
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102a4c">
+  <meta name="description" content="Transcamacho ofrece soluciones de transporte especializado, flota para producciones audiovisuales y consulta pública de FUEC.">
+  <title>Transcamacho | Transporte especializado</title>
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/img/favicon/favicon-32x32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/img/favicon/apple-touch-icon.png">
+  <link rel="stylesheet" href="/css/site.css">
+  <link rel="stylesheet" href="/lib/font-awesome/css/font-awesome.min.css">
 </head>
-
 <body>
-
-  <!--==========================
-  Header
-  ============================-->
-  <header id="header" class="fixed-top">
-    <div class="container">
-
-      <div class="logo float-left">
-        <!-- Uncomment below if you prefer to use an image logo -->
-        <!-- <h1 class="text-light"><a href="#header"><span>Transcamacho S.A.S.</span></a></h1> -->
-        <a href="#intro" class="scrollto"><img src="img/logo.png" alt="" class="img-fluid"></a>
-      </div>
-
-      <nav class="main-nav float-right d-none d-lg-block">
-        <ul>
-          <li class="active"><a href="#intro">Inicio</a></li>
-          <li><a href="#about">Acerca de nosotros</a></li>
-          <li><a href="#services">Plataforma Estratégica</a></li>
-          <li><a href="#clients">Transcamacho Tours</a></li>
-          <li><a href="#footer">Contáctanos</a></li>
-          <li><a href="/consultar"><i class="fa fa-search"></i> Consultar FUEC</a></li>
-          <li><a href="/login"><i class="fa fa-sign-in"></i> Plataforma FUEC</a></li>
-        </ul>
-      </nav><!-- .main-nav -->
-      
+  <header class="site-header" id="top">
+    <div class="site-header__inner">
+      <a class="site-brand" href="#top" aria-label="Transcamacho, inicio">
+        <img src="/img/logo.png" alt="Transcamacho S.A.S.">
+      </a>
+      <nav class="site-nav" aria-label="Navegación principal">
+        <a href="#empresa">Empresa</a>
+        <a href="#servicios">Servicios</a>
+        <a href="#principios">Principios</a>
+        <a href="#contacto">Contacto</a>
+        <a class="site-nav__subtle" href="/consultar"><i class="fa fa-search" aria-hidden="true"></i> Consultar FUEC</a>
+        <a class="button button--nav" href="/login"><i class="fa fa-lock" aria-hidden="true"></i> Plataforma</a>
+      </nav>
+      <details class="site-mobile-menu">
+        <summary aria-label="Abrir menú"><i class="fa fa-bars" aria-hidden="true"></i><span>Menú</span></summary>
+        <nav aria-label="Navegación móvil">
+          <a href="#empresa">Empresa</a>
+          <a href="#servicios">Servicios</a>
+          <a href="#principios">Principios</a>
+          <a href="#contacto">Contacto</a>
+          <a href="/consultar">Consultar FUEC</a>
+          <a href="/login">Ingresar a la plataforma</a>
+        </nav>
+      </details>
     </div>
-  </header><!-- #header -->
+  </header>
 
-  <!--==========================
-    Intro Section
-  ============================-->
-  <section id="intro" class="clearfix">
-    <div class="container">
-
-      <div class="intro-img">
-        <img src="img/vans.png" alt="" class="img-fluid" >
-      </div>
-
-      <div class="intro-info">
-        <h2>¡Soluciones<br><span>de movilidad</span><br>para tu proyecto!</h2>
-        <p style="color: #74b5fc; font-size: 160%"><i><b>Somos especialistas en servicios de transporte para medios audiovisuales.</i></b><br></p>
-          <div>
-            <a style="color: #fff"><i style="font-size: 140%" class="fa fa-check-square-o"></i>&nbsp;  Alquiler y arrendamiento de vehículos automotores</a><br>
-            <a style="color: #fff"><i style="font-size: 140%" class="fa fa-check-square-o"></i>&nbsp;  Transporte de pasajeros</a><br>
-            <a style="color: #fff"><i style="font-size: 140%" class="fa fa-check-square-o"></i>&nbsp;  Transporte de mixto</a><br>
-            <a style="color: #fff"><i style="font-size: 140%" class="fa fa-check-square-o"></i>&nbsp;  Transporte de carga por carretera</a><br>
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="site-container hero__grid">
+        <div class="hero__copy">
+          <p class="eyebrow"><span class="eyebrow__dot"></span> Transporte especializado · Colombia</p>
+          <h1 id="hero-title">Movilidad confiable para proyectos que <span>no se detienen.</span></h1>
+          <p class="hero__lead">Acompañamos producciones audiovisuales, empresas y equipos con soluciones de transporte seguras, puntuales y hechas a la medida.</p>
+          <div class="hero__actions">
+            <a class="button button--primary" href="/consultar"><i class="fa fa-search" aria-hidden="true"></i> Consultar un FUEC</a>
+            <a class="button button--outline" href="/login">Ingresar a la plataforma <i class="fa fa-arrow-right" aria-hidden="true"></i></a>
           </div>
-          <div style="margin-top: 25px">
-            <a href="/consultar" style="display:inline-block;padding:10px 24px;border-radius:50px;background:#007bff;color:#fff;margin-right:10px"><i class="fa fa-search"></i> Consultar FUEC</a>
-            <a href="/login" style="display:inline-block;padding:10px 24px;border-radius:50px;border:2px solid #fff;color:#fff"><i class="fa fa-sign-in"></i> Ingresar a la plataforma</a>
-          </div>
-      </div>
-
-
-    </div>
-  </section><!-- #intro -->
-
-  <main id="main">
-
-    <!--==========================
-      About Us Section
-    ============================-->
-    <section id="about">
-      <div class="container">
-
-        <header class="section-header">
-          <h3>Acerca de nosotros</h3>
-          <p>TransCamacho S.A.S. es una empresa familiar de origen colombiano, que desde el año 2007 brinda sus servicios como empresa de transporte.
-              En 2013, se constituye como Sociedad por Acciones Simplificada, expandiéndose y convirtiéndose en una empresa altamente competitiva dentro del sector de transporte especializado, vinculada principalmente a la prestación de servicios asociados a la producción de medios audiovisuales.</p>
-        </header>
-
-        <div class="row about-container">
-
-          <div class="col-lg-6 content order-lg-1 order-2">
-            <p>
-
-            </p>
-
-            <div class="icon-box wow fadeInUp">
-              <div class="icon"><i class="fa fa-briefcase"></i></div>
-              <h4 class="title"><a href="">Experiencia</a></h4>
-              <p class="description">Con más de 11 años de experiencia en el sector, TransCamacho S.A.S. destaca por contar con un alto nivel de calidad en todos sus servicios y una cobertura del territorio nacional que le permite atender cualquier necesidad de transporte.</p>
-            </div>
-
-            <div class="icon-box wow fadeInUp" data-wow-delay="0.2s">
-              <div class="icon"><i class="fa fa-check"></i></div>
-              <h4 class="title"><a href="">Calidad</a></h4>
-              <p class="description">Nuestra garantía de un servicio de calidad viene avalada por una amplia experiencia como empresa especializada en el soporte a la producción de medios audiovisuales.</p>
-            </div>
-
-            <!-- <div class="icon-box wow fadeInUp" data-wow-delay="0.4s">
-              <div class="icon"><i class="fa fa-bar-chart"></i></div>
-              <h4 class="title"><a href="">Dolor Sitema</a></h4>
-              <p class="description">Minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat tarad limino ata</p>
-            </div> -->
-
-          </div>
-
-          <div class="col-lg-6 background order-lg-2 order-1 wow fadeInUp">
-            <img src="img/bus.png" class="img-fluid" alt="">
-          </div>
+          <div class="hero__note"><i class="fa fa-check-circle" aria-hidden="true"></i> Experiencia en transporte para producciones y operaciones en todo el país.</div>
         </div>
-
-
-
-      </div>
-    </section><!-- #about -->
-
-    <!--==========================
-      Services Section
-    ============================-->
-    <section id="services" class="section-bg">
-      <div class="container">
-
-        <header class="section-header">
-          <h3>Plataforma estratégica</h3>
-          <p>Plantamos las bases para el funcionamiento de nuestra empresa,  determinando las acciones poder afrontar los retos del mundo y del mercado y alcanzar con efectividad nuestros objetivos.</p>
-        </header>
-
-
-        <div class="row about-extra">
-          <div class="col-lg-6 wow fadeInUp">
-            <img src="img/furgon.png" class="img-fluid" alt="">
-          </div>
-
-          <div class="col-lg-6 wow fadeInUp pt-5 pt-lg-0">
-            <h1>Misión</h1>
-            <br>
-            <p>
-             Prestar un servicio de transporte especializado, con altos estándares de calidad, mediante una gestión altamente responsable enfocada en la seguridad, la responsabilidad, el cuidado y la puntualidad; con un talento humano competente y motivado, en constante búsqueda de la excelencia y eficiencia en todos nuestros servicios; garantizando la satisfacción total de nuestros usuarios y colaboradores.
-            </p>
-             <br>
-          </div>
-        </div> 
-        <br><br>
-        <div class="row about-extra">
-          <div class="col-lg-6 wow fadeInUp order-1 order-lg-2">
-            <img src="img/doble.png" class="img-fluid" alt="">
-          </div>
-
-          <div class="col-lg-6 wow fadeInUp pt-4 pt-lg-0 order-2 order-lg-1">
-            <h1>Visión</h1>
-            <br>
-            <p>
-             Al año 2025 TransCamacho S.A.S. será una empresa referente en el transporte especializado, consolidada como una empresa de calidad que brinda sus servicios con excelencia, eficiencia y seguridad, con amplia cobertura nacional e internacional, manteniendo óptimos niveles de efectividad en la prestación de nuestros servicios y clientes altamente satisfechos.
-            </p>
-            <br>
-          </div>          
-        </div> 
-        <br><br>
-
-        <header class="section-header">
-          <h3>Principios y Valores</h3>
-          <p>TransCamacho S.A.S. presta sus servicios sobre la base del respeto irrestricto de un conjunto de y principios y valores éticos, que definen y reflejan nuestra gestión empresarial.</p>
-        </header>
-
-        <div class="row">
-
-          <div class="col-md-6 col-lg-5 offset-lg-1 wow bounceInUp" data-wow-duration="1.4s">
-            <div class="box">
-              <div class="icon"><i class="fa fa-shield" style="color: #ff689b; font-size: 450%"></i></div>
-              <h4 class="title"><a href="">Seguridad</a></h4>
-              <p class="description">Nuestras acciones están totalmente orientadas a obtener siempre los más altos estándares de seguridad, para brindar así la máxima protección a nuestros clientes y colaboradores.</p>
-            </div>
-          </div>
-          <div class="col-md-6 col-lg-5 wow bounceInUp" data-wow-duration="1.4s">
-            <div class="box">
-              <div class="icon"><i class="fa fa-bookmark" style="color: #e9bf06;"></i></div>
-              <h4 class="title"><a href="">Responsabilidad</a></h4>
-              <p class="description">Mediante el cumplimiento estricto de las obligaciones y compromisos adquiridos, con respuestas oportunas y adecuadas a las expectativas de nuestros Clientes.</p>
-            </div>
-          </div>
-
-          <div class="col-md-6 col-lg-5 offset-lg-1 wow bounceInUp" data-wow-delay="0.1s" data-wow-duration="1.4s">
-            <div class="box">
-              <div class="icon"><i class="fa fa-clock-o" style="color: #3fcdc7;"></i></div>
-              <h4 class="title"><a href="">Puntualidad</a></h4>
-              <p class="description">Como nuestra de la disciplina y el respeto de estar a tiempo para cumplir con las obligaciones previstas, como un factor transcendental dentro de la calidad de nuestro servicio.</p>
-            </div>
-          </div>
-          <div class="col-md-6 col-lg-5 wow bounceInUp" data-wow-delay="0.1s" data-wow-duration="1.4s">
-            <div class="box">
-              <div class="icon"><i class="fa fa-users" style="color:#41cf2e;"></i></div>
-              <h4 class="title"><a href="">Calidad humana</a></h4>
-              <p class="description">Representada por un sólido equipo humano, dinámico y avalado por una valiosa experiencia de años en el sector del transporte, y que constituye el bien más valioso de nuestra empresa, cuya máxima aspiración es la satisfacción de todos nuestros clientes.</p>
-            </div>
-          </div>
-
-
-
+        <div class="hero__visual" aria-label="Vehículo de la flota Transcamacho">
+          <div class="hero__visual-glow"></div>
+          <img src="/img/vans.png" alt="Van de transporte de Transcamacho">
+          <div class="hero-badge"><span class="hero-badge__icon"><i class="fa fa-shield" aria-hidden="true"></i></span><span><strong>Tu operación, en buenas manos</strong><small>Servicio responsable y seguro</small></span></div>
         </div>
-
+      </div>
+      <div class="site-container proof-row" aria-label="Experiencia de la empresa">
+        <div><strong>Desde 2007</strong><span>al servicio del transporte</span></div>
+        <div><strong>Cobertura nacional</strong><span>para llegar más lejos</span></div>
+        <div><strong>Atención especializada</strong><span>para cada proyecto</span></div>
       </div>
     </section>
 
-   
-
-    <!--==========================
-      Clients Section
-    ============================-->
-    <section id="clients" class="clearfix">
-
-      <div class="container">
-
-        <div class="section-header">
-          <h3>Transcamacho Tours S.A.S.</h3>
-          <p>Nuestra filial copartícipe en la prestación de servicios</p>
+    <section class="section section--about" id="empresa">
+      <div class="site-container about-grid">
+        <div class="about-image"><img src="/img/bus.png" alt="Vehículo de pasajeros de la flota" loading="lazy"></div>
+        <div class="section-copy">
+          <p class="eyebrow">Quiénes somos</p>
+          <h2>Un equipo que mueve<br><span>historias y negocios.</span></h2>
+          <p>Transcamacho S.A.S. es una empresa familiar colombiana que presta servicios de transporte desde 2007. Nos especializamos en atender las necesidades de movilidad de producciones audiovisuales y de empresas en distintos sectores.</p>
+          <p>Combinamos experiencia, talento humano y una operación responsable para ofrecer un servicio de calidad con cobertura nacional.</p>
+          <a class="text-link" href="#servicios">Conoce nuestros servicios <i class="fa fa-arrow-right" aria-hidden="true"></i></a>
         </div>
-
-        <div align="center">            
-            <img class="zoom" src="img/logo5.png" style="width: 100%; height: auto; max-width: 600px;">           
-        </div>
-          
-
       </div>
-
     </section>
 
-   
+    <section class="section section--services" id="servicios">
+      <div class="site-container">
+        <div class="section-heading">
+          <p class="eyebrow">Soluciones de movilidad</p>
+          <h2>Transporte que se adapta<br><span>a lo que necesitas.</span></h2>
+          <p>Organizamos cada servicio alrededor de las personas, los tiempos y las condiciones de tu operación.</p>
+        </div>
+        <div class="service-grid">
+          <article class="service-card"><span class="service-card__icon"><i class="fa fa-video-camera" aria-hidden="true"></i></span><h3>Producción audiovisual</h3><p>Transporte para equipos, talento y logística de rodajes y producciones.</p></article>
+          <article class="service-card"><span class="service-card__icon"><i class="fa fa-car" aria-hidden="true"></i></span><h3>Alquiler de vehículos</h3><p>Vehículos automotores para acompañar proyectos y necesidades empresariales.</p></article>
+          <article class="service-card"><span class="service-card__icon"><i class="fa fa-users" aria-hidden="true"></i></span><h3>Transporte de pasajeros</h3><p>Movilidad para grupos y equipos con atención y coordinación cuidadosas.</p></article>
+          <article class="service-card"><span class="service-card__icon"><i class="fa fa-truck" aria-hidden="true"></i></span><h3>Carga por carretera</h3><p>Soluciones de transporte terrestre de carga para tu operación.</p></article>
+        </div>
+      </div>
+    </section>
 
+    <section class="section section--strategy" id="principios">
+      <div class="site-container strategy-grid">
+        <div class="section-heading section-heading--left">
+          <p class="eyebrow">Nuestra forma de trabajar</p>
+          <h2>Un servicio construido<br><span>sobre buenos principios.</span></h2>
+          <p>Trabajamos con responsabilidad, cuidado y puntualidad. La seguridad y la calidad humana guían cada servicio.</p>
+          <div class="purpose-grid">
+            <article><span>Misión</span><p>Prestar transporte especializado con altos estándares de calidad, seguridad, responsabilidad y puntualidad, con un equipo competente y motivado.</p></article>
+            <article><span>Visión</span><p>Consolidarnos como referente en transporte especializado, reconocidos por la calidad, eficiencia y seguridad de nuestros servicios.</p></article>
+          </div>
+          <img class="strategy-image" src="/img/furgon.png" alt="Vehículo de transporte de Transcamacho" loading="lazy">
+        </div>
+        <div class="values-grid">
+          <article class="value-card"><span><i class="fa fa-shield" aria-hidden="true"></i></span><h3>Seguridad</h3><p>Cuidamos a clientes y colaboradores en cada recorrido.</p></article>
+          <article class="value-card"><span><i class="fa fa-handshake-o" aria-hidden="true"></i></span><h3>Responsabilidad</h3><p>Cumplimos los compromisos y respondemos oportunamente.</p></article>
+          <article class="value-card"><span><i class="fa fa-clock-o" aria-hidden="true"></i></span><h3>Puntualidad</h3><p>Respetamos los tiempos que hacen posible tu operación.</p></article>
+          <article class="value-card"><span><i class="fa fa-heart" aria-hidden="true"></i></span><h3>Calidad humana</h3><p>Un equipo experimentado que trabaja con vocación de servicio.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="affiliate" id="aliados">
+      <div class="site-container affiliate__inner">
+        <div><p class="eyebrow">Nuestra filial</p><h2>Transcamacho Tours S.A.S.</h2><p>Copartícipe en la prestación de nuestros servicios.</p></div>
+        <img src="/img/logo5.png" alt="Transcamacho Tours S.A.S." loading="lazy">
+      </div>
+    </section>
+
+    <section class="contact-section" id="contacto">
+      <div class="site-container contact-inner">
+        <div><p class="eyebrow eyebrow--light">Hablemos de tu proyecto</p><h2>¿Listos para movernos?</h2><p>Cuéntanos qué necesitas y coordinemos la mejor solución de transporte.</p></div>
+        <div class="contact-actions">
+          <a href="tel:+573125780760"><i class="fa fa-phone" aria-hidden="true"></i><span><small>Llámanos</small><strong>+57 312 578 0760</strong></span></a>
+          <a href="mailto:transcamacho@hotmail.com"><i class="fa fa-envelope" aria-hidden="true"></i><span><small>Escríbenos</small><strong>transcamacho@hotmail.com</strong></span></a>
+          <a href="https://wa.me/573125780760?text=%C2%A1Hola!" target="_blank" rel="noopener noreferrer"><i class="fa fa-whatsapp" aria-hidden="true"></i><span><small>WhatsApp</small><strong>Enviar un mensaje</strong></span></a>
+        </div>
+      </div>
+    </section>
   </main>
 
-  <!--==========================
-    Footer
-  ============================-->
-  <footer id="footer">
-    <div class="footer-top">
-      <div class="container">
-        <div class="row">
-
-
-
-          <div class="col-lg-12 col-md-12 footer-contact">
-            
-
-            <div class="text-center">
-                <h2 class="page-section-heading d-inline-block mb-0">Contáctanos</h2>
-            </div>
-            <br><br>
-
-            <div class="row justify-content-center">
-
-                <div class="col-lg-4">
-                    <div class="d-flex flex-column align-items-center">
-                        <a href="tel:+573125780760" style="color: #fff"><i style="font-size: 150%" class="fa fa-mobile"></i></a>
-                        <a href="tel:+573125780760" style="color: #fff">+573125780760</a>
-                        <a href="tel:+573125780760" style="color: #fff">Llamar</a><br>
-                    </div>
-                </div>
- 
-                <div class="col-lg-4">
-                    <div class="d-flex flex-column align-items-center">
-                        <a href="mailto:transcamacho@hotmail.com" style="color: #fff"><i style="font-size: 150%" class="fa fa-envelope"></i></a>
-                        <a href="mailto:transcamacho@hotmail.com" style="color: #fff">transcamacho@hotmail.com</a>
-                        <a href="mailto:transcamacho@hotmail.com" style="color: #fff">Enviar correo</a><br>
-                    </div>
-                </div>              
-
-                <div class="col-lg-4 whatsapp-web">
-                    <div class="d-flex flex-column align-items-center">
-                        <a href="https://web.whatsapp.com/send/?phone=+573125780760&text=¡Hola!" target="_blank" style="color: #fff"><i style="font-size: 150%" class="fa fa-whatsapp"></i></a>
-                        <a href="https://web.whatsapp.com/send/?phone=+573125780760&text=¡Hola!" target="_blank" style="color: #fff">WhatsApp</a>
-                        <a href="https://web.whatsapp.com/send/?phone=+573125780760&text=¡Hola!" target="_blank" style="color: #fff">Enviar mensaje</a><br>
-                    </div>
-                </div>
-
-                <div class="col-lg-4 whatsapp-movil">
-                    <div class="d-flex flex-column align-items-center">
-                        <a href="https://wa.me/573125780760?text=¡Hola!" target="_blank" style="color: #fff"><i style="font-size: 150%" class="fa fa-whatsapp"></i></a>
-                        <a href="https://wa.me/573125780760?text=¡Hola!" target="_blank" style="color: #fff">WhatsApp</a>
-                        <a href="https://wa.me/573125780760?text=¡Hola!" target="_blank" style="color: #fff">Enviar mensaje</a><br>
-                    </div>
-                </div>                           
-          </div>
-        </div>
-      </div>
-    </div>
-
-  
-      <div class="container text-center">
-        <a class="lead font-weight-bold" href="https://jatc.tech" target="_blank" style="font-size: 12px">JATC.DEV</a> 
-      </div>      
-   
-
-  </footer><!-- #footer -->
-
-  <a href="#" class="back-to-top"><i class="fa fa-chevron-up"></i></a>
-  <!-- Uncomment below i you want to use a preloader -->
-  <!-- <div id="preloader"></div> -->
-
-  <!-- JavaScript Libraries -->
-  <script src="lib/jquery/jquery.min.js"></script>
-  <script src="lib/jquery/jquery-migrate.min.js"></script>
-  <script src="lib/bootstrap/js/bootstrap.bundle.min.js"></script>
-  <script src="lib/easing/easing.min.js"></script>
-  <script src="lib/mobile-nav/mobile-nav.js"></script>
-  <script src="lib/wow/wow.min.js"></script>
-  <script src="lib/waypoints/waypoints.min.js"></script>
-  <script src="lib/owlcarousel/owl.carousel.min.js"></script>
-  <script src="lib/isotope/isotope.pkgd.min.js"></script>
-  <script src="lib/lightbox/js/lightbox.min.js"></script>
-
-
-
-  <!-- Template Main Javascript File -->
-  <script src="js/main.js"></script>
-
+  <footer class="site-footer">
+    <div class="site-container site-footer__inner"><a href="#top"><img src="/img/logo.png" alt="Transcamacho S.A.S."></a><span>© 2026 Transcamacho S.A.S. · Transporte especializado en Colombia</span><a href="/consultar">Consultar FUEC <i class="fa fa-arrow-right" aria-hidden="true"></i></a></div>
+  </footer>
+  <script src="/js/site.js" defer></script>
 </body>
 </html>
