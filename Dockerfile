@@ -21,7 +21,7 @@ RUN cp "$PHP_INI_DIR/php.ini-production" "$PHP_INI_DIR/php.ini" \
     && { echo 'display_errors=Off'; echo 'log_errors=On'; echo 'expose_php=Off'; } > "$PHP_INI_DIR/conf.d/zz-app.ini"
 
 # Instalar Composer
-COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
+COPY --from=composer:2.11 /usr/bin/composer /usr/bin/composer
 
 WORKDIR /var/www/html
 
