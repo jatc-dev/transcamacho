@@ -219,7 +219,7 @@ class FuecPdf
 
     private function qr(string $data, float $x, float $y, float $size): void
     {
-        $matrix = (new QRCode())->addByteSegment($data)->getQRMatrix()->getMatrix(true);
+        $matrix = (new QRCode())->addByteSegment($data)->getQRMatrix()->getBooleanMatrix();
         $n = count($matrix);
         $cell = $size / $n;
         $this->pdf->SetFillColor(0, 0, 0);
