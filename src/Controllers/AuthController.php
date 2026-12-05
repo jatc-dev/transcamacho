@@ -68,6 +68,7 @@ class AuthController extends Controller
 
         $usuarioModel->actualizarUltimaSesion((int) $user['id']);
 
+        session_regenerate_id(true);
         $_SESSION['id_usuario'] = (int) $user['id'];
         $_SESSION['nombre_usuario'] = $user['nombre'];
         $_SESSION['tipo_usuario'] = $user['tipo_usuario'];
@@ -78,6 +79,8 @@ class AuthController extends Controller
 
     public function logout(): void
     {
+        $this->requireAuth();
+        $this->requireCsrf();
         session_unset();
         session_destroy();
         $this->redirect('/login');

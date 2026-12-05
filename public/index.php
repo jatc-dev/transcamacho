@@ -60,7 +60,6 @@ $routes = [
         '/panel' => [PanelController::class, 'index'],
         '/consultar' => [PublicFuecController::class, 'consult'],
         '/login' => [AuthController::class, 'login'],
-        '/logout' => [AuthController::class, 'logout'],
 
         // Contratos
         '/contratos' => [ContratoController::class, 'list'],
@@ -87,6 +86,7 @@ $routes = [
     ],
     'POST' => [
         '/login' => [AuthController::class, 'authenticate'],
+        '/logout' => [AuthController::class, 'logout'],
         '/contratos' => [ContratoController::class, 'store'],
         '/vehiculos' => [VehiculoController::class, 'store'],
         '/conductores' => [ConductorController::class, 'store'],
