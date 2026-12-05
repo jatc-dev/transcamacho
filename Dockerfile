@@ -12,7 +12,9 @@ RUN apt-get update && apt-get install -y \
     && rm -rf /var/lib/apt/lists/*
 
 # Habilitar mod_rewrite para el enrutador
-RUN a2enmod rewrite
+RUN a2enmod rewrite \
+    && printf 'ServerName localhost\n' > /etc/apache2/conf-available/servername.conf \
+    && a2enconf servername
 
 # Configuración PHP de producción: no mostrar errores al público, enviarlos al log
 RUN cp "$PHP_INI_DIR/php.ini-production" "$PHP_INI_DIR/php.ini" \
@@ -30,6 +32,9 @@ RUN composer install --no-dev --no-scripts --no-autoloader
 # Copiar el resto de la aplicación y generar el autoloader con las clases ya presentes
 COPY . .
 RUN composer dump-autoload --no-dev --optimize
+
+# Servir el favicon estándar solicitado por los navegadores.
+RUN ln -s img/favicon/favicon.ico /var/www/html/public/favicon.ico
 
 # Configurar Apache para usar public/ como DocumentRoot
 RUN sed -i 's|DocumentRoot /var/www/html|DocumentRoot /var/www/html/public|' /etc/apache2/sites-available/000-default.conf \
