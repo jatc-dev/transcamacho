@@ -53,7 +53,10 @@
                         <li><a href="/usuarios"><i class="fa fa-users"></i> Usuarios</a></li>
                     <?php endif; ?>
                     <li><a href="/" title="Sitio web"><i class="fa fa-globe"></i> Sitio</a></li>
-                    <li><a href="/logout"><i class="fa fa-sign-out"></i> Cerrar sesión</a></li>
+                    <li><form method="POST" action="/logout" style="margin: 0;">
+                        <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($csrf_token ?? '', ENT_QUOTES, 'UTF-8') ?>">
+                        <button type="submit" class="navbar-link btn btn-link" style="padding: 15px; color: #e8eaf6; text-decoration: none;"><i class="fa fa-sign-out"></i> Cerrar sesión</button>
+                    </form></li>
                 <?php else: ?>
                     <li><a href="/"><i class="fa fa-home"></i> Inicio</a></li>
                     <li><a href="/consultar"><i class="fa fa-search"></i> Consultar FUEC</a></li>

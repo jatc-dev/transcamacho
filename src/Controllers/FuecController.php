@@ -74,21 +74,21 @@ class FuecController extends Controller
         if ($old['origen'] === '') { $errors[] = 'El origen es obligatorio'; }
         if ($old['destino'] === '') { $errors[] = 'El destino es obligatorio'; }
 
-        $ini = \DateTime::createFromFormat('Y-m-d', $old['fechainicial']);
-        $fin = \DateTime::createFromFormat('Y-m-d', $old['fechafinal']);
-        if ($ini === false) { $errors[] = 'La fecha inicial no es válida'; }
-        if ($fin === false) { $errors[] = 'La fecha final no es válida'; }
-        if ($ini !== false && $fin !== false && $fin < $ini) {
+        $ini = $this->parseDate($old['fechainicial']);
+        $fin = $this->parseDate($old['fechafinal']);
+        if ($ini === null) { $errors[] = 'La fecha inicial no es válida'; }
+        if ($fin === null) { $errors[] = 'La fecha final no es válida'; }
+        if ($ini !== null && $fin !== null && $fin < $ini) {
             $errors[] = 'La fecha final no puede ser anterior a la inicial';
         }
 
         // Advertencias de vigencia de documentos durante el viaje
-        if ($fin !== false && $vehiculo !== null && !empty($vehiculo['vencetarjeta'])
+        if ($fin !== null && $vehiculo !== null && !empty($vehiculo['vencetarjeta'])
             && $vehiculo['vencetarjeta'] < $old['fechafinal']) {
             $errors[] = 'La tarjeta de operación del vehículo vence antes de la fecha final del viaje';
         }
         foreach ($conductores as $c) {
-            if ($fin !== false && !empty($c['vigecond']) && $c['vigecond'] < $old['fechafinal']) {
+            if ($fin !== null && !empty($c['vigecond']) && $c['vigecond'] < $old['fechafinal']) {
                 $errors[] = 'La licencia de ' . $c['nombcond'] . ' vence antes de la fecha final del viaje';
             }
         }
@@ -140,5 +140,17 @@ class FuecController extends Controller
             'vehiculos' => (new Vehiculo())->query('SELECT idvehi, placa, marca, numinterno, vencetarjeta FROM vehiculos ORDER BY placa'),
             'conductores' => (new Conductor())->query('SELECT idcond, nombcond, docucond, vigecond FROM conductores ORDER BY nombcond'),
         ];
+    }
+
+    private function parseDate(string $value): ?\DateTimeImmutable
+    {
+        $date = \DateTimeImmutable::createFromFormat('!Y-m-d', $value);
+        $errors = \DateTimeImmutable::getLastErrors();
+
+        if ($date === false || ($errors !== false && ($errors['warning_count'] > 0 || $errors['error_count'] > 0))) {
+            return null;
+        }
+
+        return $date->format('Y-m-d') === $value ? $date : null;
     }
 }
