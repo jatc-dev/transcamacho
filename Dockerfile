@@ -1,4 +1,4 @@
-FROM php:8.2-apache
+FROM php:8.5-apache-trixie
 
 # Dependencias del sistema: pdo_pgsql (Neon) y gd (requerido por FPDF para el PDF del FUEC)
 RUN apt-get update && apt-get install -y \
