@@ -5,6 +5,7 @@ namespace App\Controllers;
 
 use App\Controller;
 use App\Models\Vehiculo;
+use App\Validation\InputValidator;
 
 class VehiculoController extends Controller
 {
@@ -130,6 +131,18 @@ class VehiculoController extends Controller
             'emprvehi' => trim((string) ($this->input('emprvehi') ?? '')),
             'nitempresa' => trim((string) ($this->input('nitempresa') ?? '')),
         ];
+
+        $errors = [];
+        foreach (['placa' => 20, 'modelo' => 100, 'marca' => 100, 'clase' => 100, 'numinterno' => 50, 'numtarjeta' => 100] as $field => $max) {
+            if (!InputValidator::text($data[$field], $max)) { $errors[] = 'Revise el campo ' . $field . ': es obligatorio o excede el máximo permitido.'; }
+        }
+        if (!InputValidator::date($data['vencetarjeta'])) { $errors[] = 'La fecha de vigencia no es válida.'; }
+        if (!InputValidator::text($data['emprvehi'], 255, false) || !InputValidator::text($data['nitempresa'], 50, false)) { $errors[] = 'Revise los datos opcionales de la empresa.'; }
+        if ($errors !== []) {
+            http_response_code(422);
+            echo $this->render('vehiculos/edit', ['vehiculo' => array_merge($vehiculo, $data), 'csrf_token' => $this->csrfToken(), 'errors' => $errors]);
+            return;
+        }
 
         $vehiculoModel->update($id, $data);
         $this->redirect('/vehiculos?actualizado=1');

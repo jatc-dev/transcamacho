@@ -9,6 +9,9 @@
     "setasign/fpdf": "^1.8"
   },
   "require-dev": {},
+  "scripts": {
+    "test": "php tests/run.php"
+  },
   "config": {
     "optimize-autoloader": true,
     "preferred-install": "dist",

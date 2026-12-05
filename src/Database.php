@@ -46,7 +46,7 @@ class Database
             }
 
             $dsn = sprintf(
-                'pgsql:host=%s;port=%s;dbname=%s;sslmode=%s',
+                'pgsql:host=%s;port=%s;dbname=%s;sslmode=%s;connect_timeout=5',
                 $host,
                 $port,
                 $database,

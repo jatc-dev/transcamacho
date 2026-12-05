@@ -5,6 +5,7 @@ namespace App\Controllers;
 
 use App\Controller;
 use App\Models\Contrato;
+use App\Validation\InputValidator;
 
 class ContratoController extends Controller
 {
@@ -127,6 +128,19 @@ class ContratoController extends Controller
             'teleresp' => trim((string) ($this->input('teleresp') ?? '')),
             'direresp' => trim((string) ($this->input('direresp') ?? '')),
         ];
+
+        $errors = [];
+        foreach (['contratante' => 255, 'objetocontrato' => 4000, 'respcont' => 255, 'direresp' => 1000] as $field => $max) {
+            if (!InputValidator::text($data[$field], $max)) { $errors[] = 'Revise el campo ' . $field . ': es obligatorio o excede el máximo permitido.'; }
+        }
+        if (!InputValidator::digits($data['nitcontratante'], 7, 10)) { $errors[] = 'El NIT/CC debe contener entre 7 y 10 dígitos.'; }
+        if (!InputValidator::digits($data['docuresp'], 6, 10)) { $errors[] = 'El documento debe contener entre 6 y 10 dígitos.'; }
+        if (!InputValidator::digits($data['teleresp'], 7, 10)) { $errors[] = 'El teléfono debe contener entre 7 y 10 dígitos.'; }
+        if ($errors !== []) {
+            http_response_code(422);
+            echo $this->render('contratos/edit', ['contrato' => array_merge($contrato, $data), 'csrf_token' => $this->csrfToken(), 'errors' => $errors]);
+            return;
+        }
 
         $contratoModel->update($id, $data);
         $this->redirect('/contratos?actualizado=1');
